@@ -1,0 +1,259 @@
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    color: #111827;
+}
+
+/* HEADER AND NAVIGATION */
+header {
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 15px 50px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h2 {
+    font-size: 22px;
+    color: #111827;
+}
+
+.logo p {
+    font-size: 11px;
+    color: gray;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #344158;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #3658d9;
+}
+
+.nav-links .active {
+    color: #3658d9;
+    background-color: #eff4ff;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* STUDENT RESOURCES SECTION */
+.resources {
+    padding: 50px;
+    background-color: #f6f8fc;
+}
+
+.resources-content {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.resources-content h2 {
+    font-size: 34px;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.resources-content > p:last-child {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* RESOURCE CARDS */
+.resource-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.resource-card {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #dfe6f0;
+    border-radius: 15px;
+    min-height: 280px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: 0.3s ease;
+}
+
+.resource-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.resource-card h3 {
+    font-size: 19px;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.resource-card p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.resource-card a {
+    display: inline-block;
+    color: #3658d9;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.resource-card a:hover {
+    text-decoration: underline;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* FOOTER */
+.site-footer {
+    background-color: #111827;
+    color: white;
+    padding: 45px 50px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.footer-brand {
+    display: inline-block;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer-grid p {
+    color: #9ca3af;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer-grid h4 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.footer-grid ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-grid li {
+    margin-bottom: 12px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.footer-grid a {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-grid a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #374151;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* RESPONSIVE STYLING */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .resources {
+        padding: 35px 20px;
+    }
+
+    .resource-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site-footer {
+        padding: 35px 20px 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-links {
+        flex-direction: column;
+    }
+
+    .resource-cards,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resources-content h2 {
+        font-size: 27px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
