@@ -28,12 +28,14 @@ nav {
 .logo h2 {
     font-size: 22px;
     color: #111827;
+    margin: 0;
 }
 
 .logo p {
     font-size: 11px;
     color: gray;
     letter-spacing: 1px;
+    margin: 0;
 }
 
 .nav-links {

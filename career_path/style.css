@@ -1,0 +1,494 @@
+
+/* 1. BASIC SETTINGS */
+
+:root {
+    --bg-page: #f8fafc;
+    --bg-surface: #ffffff;
+    --navy: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --green: #059669;
+    --border: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-page);
+    color: var(--text);
+    line-height: 1.65;
+}
+
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+    line-height: 1.25;
+}
+
+
+/* 2. HEADER */
+
+header {
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 15px 50px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h2 {
+    font-size: 22px;
+    color: #111827;
+}
+
+.logo p {
+    font-size: 11px;
+    color: gray;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #344158;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #3658d9;
+}
+
+.nav-links .active {
+    color: #3658d9;
+    background-color: #eff4ff;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+
+
+/* 3. CAREER PAGE BANNER */
+
+.subpage-hero {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b 65%,
+        #1d4ed8
+    );
+    color: white;
+    padding: 48px 0;
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+.breadcrumb a {
+    color: #93c5fd;
+}
+
+.subpage-hero h1 {
+    color: white;
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 12px;
+}
+
+.subpage-hero p {
+    color: #e2e8f0;
+    max-width: 700px;
+}
+
+
+/* 4. SECTION */
+
+.section {
+    padding: 60px 0;
+}
+
+.section-header {
+    max-width: 720px;
+    margin: 45px 0 25px;
+}
+
+.section-eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-header h2 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.section-header p {
+    color: var(--muted);
+}
+
+
+/* 5. CATEGORY FILTERS */
+
+input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.filter-bar label {
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #f1f5f9;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.filter-bar label:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+
+/* Selected filter */
+
+#all:checked ~ .filter-bar label[for="all"],
+#software:checked ~ .filter-bar label[for="software"],
+#ai:checked ~ .filter-bar label[for="ai"],
+#design:checked ~ .filter-bar label[for="design"],
+#fintech:checked ~ .filter-bar label[for="fintech"] {
+    background: var(--blue);
+    color: white;
+}
+
+
+/* 6. CAREER GRID */
+
+.careers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 50px;
+}
+
+/* CSS category filtering */
+
+#software:checked ~ .careers-grid .career-card:not(.software-card),
+#ai:checked ~ .careers-grid .career-card:not(.ai-card),
+#design:checked ~ .careers-grid .career-card:not(.design-card),
+#fintech:checked ~ .careers-grid .career-card:not(.fintech-card) {
+    display: none;
+}
+
+
+/* 7. CAREER CARDS */
+
+.career-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(15,23,42,0.04);
+    transition: 0.25s;
+}
+
+.career-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 10px 25px rgba(15,23,42,0.07);
+}
+
+.career-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.badge {
+    background: var(--blue-soft);
+    color: var(--blue);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.salary {
+    background: #ecfdf5;
+    color: var(--green);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.demand,
+.growth {
+    display: inline-block;
+    background: #ecfdf5;
+    color: var(--green);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    align-self: flex-start;
+}
+
+.growth {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.career-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.career-card p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+
+/* 8. SKILL PILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.skills span {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* 9. EXPANDABLE DETAILS */
+
+.career-card details {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+}
+
+.career-card summary {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.career-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.career-card summary::after {
+    content: "+";
+    float: right;
+    font-size: 18px;
+}
+
+.career-card details[open] summary::after {
+    content: "−";
+}
+
+.details-body {
+    background: var(--bg-page);
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 12px;
+}
+
+.details-body p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.details-body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* 10. COMPARISON TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.comparison-table th {
+    background: var(--navy);
+    color: white;
+    padding: 15px;
+}
+
+.comparison-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.comparison-table tr:nth-child(even) {
+    background: var(--bg-page);
+}
+
+
+/* 11. FOOTER */
+
+.site-footer {
+    background: var(--navy);
+    color: #cbd5e1;
+    padding: 50px 0 25px;
+    margin-top: 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #334155;
+}
+
+.footer-brand {
+    display: block;
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.footer-grid h4 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.footer-grid ul {
+    list-style: none;
+}
+
+.footer-grid li {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.footer-grid a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer-grid a:hover {
+    color: #93c5fd;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+
+/* 12. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .careers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .primary-nav a {
+        padding: 7px 8px;
+        font-size: 12px;
+    }
+
+    .filter-bar label {
+        font-size: 11px;
+    }
+
+    .career-card {
+        padding: 18px;
+    }
+
+    .section-header h2 {
+        font-size: 24px;
+    }
+}
