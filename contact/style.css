@@ -1,5 +1,8 @@
 
-/* GENERAL STYLING */
+/* =====================================================
+   1. GENERAL STYLING
+===================================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -8,305 +11,483 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: white;
-    color: #111827;
+    background-color: #f1f5ff;
+    color: #334155;
+    line-height: 1.65;
 }
 
-/* HEADER AND NAVIGATION */
-header {
-    background-color: white;
-    border-bottom: 1px solid #e5e7eb;
-    padding: 15px 50px;
+
+/* =====================================================
+   2. HEADER AND NAVIGATION
+===================================================== */
+
+body > header:first-of-type {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(220, 228, 255, 0.8);
+    padding: 17px 5%;
+    box-shadow: 0 4px 20px rgba(30, 58, 138, 0.06);
 }
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
 }
 
+/* Logo */
 .logo h2 {
-    font-size: 22px;
-    color: #111827;
-    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #172554, #3658d9);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    transition: 0.3s ease;
+}
+
+.logo h2:hover {
+    letter-spacing: 0.3px;
 }
 
 .logo p {
+    color: #7c8ba8;
     font-size: 11px;
-    color: gray;
+    font-weight: 700;
     letter-spacing: 1px;
-    margin: 0;
+    margin-top: 4px;
 }
 
+/* Animated Compass Logo */
+.compass-svg {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+    animation: compassFloat 3s ease-in-out infinite;
+}
+
+@keyframes compassFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-4px) rotate(10deg);
+    }
+}
+
+/* Navigation Links */
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 8px;
 }
 
 .nav-links a {
+    position: relative;
     text-decoration: none;
     color: #344158;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    transition: 0.3s ease;
+    padding: 11px 13px;
+    border-radius: 9px;
+    transition: all 0.3s ease;
 }
 
 .nav-links a:hover {
     color: #3658d9;
+    background: #eff3ff;
+    transform: translateY(-2px);
 }
 
+/* Active Navigation Link */
 .nav-links .active {
-    color: #3658d9;
-    background-color: #eff4ff;
-    padding: 10px 15px;
-    border-radius: 8px;
+    background: linear-gradient(110deg, #3658d9, #7657e8);
+    color: white;
+    box-shadow: 0 4px 12px rgba(54, 88, 217, 0.22);
 }
 
-/* GUIDANCE AND CONTACT SECTION */
+.nav-links .active:hover {
+    color: white;
+    background: linear-gradient(110deg, #2845b5, #6543d5);
+}
+
+
+/* =====================================================
+   3. GUIDANCE AND CONTACT SECTION
+===================================================== */
+
+/* CONTACT SECTION WITH FLOATING CIRCLES */
 .contact-section {
-    padding: 50px;
-    background-color: #f6f8fc;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 65px 5%;
+    background:
+        radial-gradient(circle at 85% 20%, #dce7ff 0, transparent 30%),
+        linear-gradient(120deg, #f8faff, #eef3ff, #ffffff);
+}
+
+/* Decorative Floating Circles */
+.contact-section::before,
+.contact-section::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.contact-section::before {
+    width: 280px;
+    height: 280px;
+    background: rgba(147, 197, 253, 0.25);
+    top: -100px;
+    right: -70px;
+    animation: floatGlow 7s ease-in-out infinite;
+}
+
+.contact-section::after {
+    width: 220px;
+    height: 220px;
+    background: rgba(196, 181, 253, 0.22);
+    bottom: -90px;
+    left: -60px;
+    animation: floatGlow 9s ease-in-out infinite reverse;
 }
 
 .contact-content {
     text-align: center;
-    margin-bottom: 35px;
+    max-width: 750px;
+    margin: 0 auto 40px;
 }
 
-.contact-content h1 {
-    font-size: 36px;
-    color: #111827;
-    margin-bottom: 15px;
-}
-
-.contact-content > p:last-child {
-    font-size: 16px;
-    color: #64748b;
-    line-height: 1.7;
-}
-
-/* CONTACT CARDS */
-.contact-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.contact-card {
-    background-color: white;
-    padding: 25px;
-    border: 1px solid #dfe6f0;
-    border-radius: 15px;
-    min-height: 220px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-.contact-icon {
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.contact-card h3 {
-    font-size: 19px;
-    color: #111827;
+/* Section Subtitle */
+.section-subtitle {
+    color: #536fe5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
     margin-bottom: 12px;
 }
 
+/* Main Heading */
+.contact-content h1 {
+    font-size: clamp(30px, 4vw, 40px);
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+/* Section Description */
+.contact-content > p:last-child {
+    font-size: 15px;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   4. CONTACT CARDS
+===================================================== */
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Individual Contact Card */
+.contact-card {
+    position: relative;
+    overflow: hidden;
+    background: white;
+    padding: 28px;
+    border: 1px solid #e0e7ff;
+    border-top: 4px solid #536fe5;
+    border-radius: 16px;
+    min-height: 220px;
+    box-shadow: 0 5px 20px rgba(54, 88, 217, 0.07);
+    transition: all 0.35s ease;
+}
+
+/* Card Hover Effect */
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 30px rgba(54, 88, 217, 0.14);
+    border-color: #a5b4fc;
+}
+
+/* Contact Icons */
+.contact-icon {
+    font-size: 34px;
+    margin-bottom: 18px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover .contact-icon {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+/* Card Headings */
+.contact-card h3 {
+    font-size: 19px;
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+/* Card Descriptions */
 .contact-card p {
     font-size: 14px;
     color: #64748b;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
-/* ENQUIRY FORM SECTION */
+
+/* =====================================================
+   5. ENQUIRY FORM SECTION
+===================================================== */
+
 .enquiry-section {
-    padding: 50px;
-    background-color: white;
+    padding: 65px 5%;
+    background:
+        linear-gradient(135deg, #eef3ff, #f8faff);
 }
 
 .enquiry-content {
     text-align: center;
-    margin-bottom: 30px;
+    margin: 0 auto 35px;
 }
 
+/* Enquiry Heading */
 .enquiry-content h2 {
     font-size: 32px;
-    color: #111827;
+    color: #172554;
     margin-bottom: 12px;
 }
 
+/* Enquiry Description */
 .enquiry-content > p:last-child {
     color: #64748b;
     font-size: 15px;
+    line-height: 1.7;
 }
 
-/* ENQUIRY FORM */
+
+/* =====================================================
+   6. ENQUIRY FORM
+===================================================== */
+
 .enquiry-form {
     max-width: 650px;
     margin: auto;
-    background-color: #f6f8fc;
-    padding: 30px;
-    border-radius: 15px;
-    border: 1px solid #dfe6f0;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #e0e7ff;
+    box-shadow: 0 8px 30px rgba(54, 88, 217, 0.08);
+    transition: box-shadow 0.3s ease;
 }
 
+.enquiry-form:hover {
+    box-shadow: 0 12px 35px rgba(54, 88, 217, 0.12);
+}
+
+/* Form Labels */
 .enquiry-form label {
     display: block;
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 700;
     color: #344158;
     margin-bottom: 8px;
 }
 
+/* Form Input Fields */
 .enquiry-form input,
-.enquiry-form select {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #dfe6f0;
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    outline: none;
-}
-
+.enquiry-form select,
 .enquiry-form textarea {
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     margin-bottom: 20px;
-    border: 1px solid #dfe6f0;
-    border-radius: 8px;
+    border: 1px solid #dbe3f0;
+    border-radius: 9px;
     font-size: 14px;
-    font-family: Arial, sans-serif;
-    resize: vertical;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #334155;
+    background: #fbfcff;
     outline: none;
+    transition: all 0.3s ease;
 }
 
+/* Textarea Settings */
+.enquiry-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Input Focus Effects */
 .enquiry-form input:focus,
 .enquiry-form select:focus,
 .enquiry-form textarea:focus {
-    border-color: #3658d9;
-    box-shadow: 0 0 5px rgba(54, 88, 217, 0.2);
+    border-color: #536fe5;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(83, 111, 229, 0.12);
 }
 
+/* Submit Button */
 .enquiry-form button {
     width: 100%;
-    padding: 13px;
-    background-color: #3658d9;
+    padding: 14px;
+    background: linear-gradient(110deg, #3658d9, #7657e8);
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     font-size: 15px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
 }
 
+/* Submit Button Hover */
 .enquiry-form button:hover {
-    background-color: #2845b5;
+    background: linear-gradient(110deg, #2845b5, #6543d5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(54, 88, 217, 0.25);
 }
 
-/* FOOTER */
+.enquiry-form button:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   7. FOOTER
+===================================================== */
+
+/* Main Footer Background */
 .site-footer {
-    background-color: #111827;
-    color: white;
-    padding: 45px 50px 20px;
+    background: linear-gradient(110deg, #141b35, #252b62);
+    color: #cbd5e1;
+    padding: 65px 5% 25px;
+    margin-top: 30px;
 }
 
+/* Footer Container */
 .container {
     max-width: 1200px;
     margin: auto;
 }
 
+/* Footer Columns */
 .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 35px;
+    grid-template-columns: 1.8fr 0.8fr 0.9fr;
+    gap: 50px;
+    padding-bottom: 55px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+/* Footer Brand */
 .footer-brand {
-    display: inline-block;
-    font-size: 21px;
-    font-weight: bold;
-    margin-bottom: 15px;
+    display: block;
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    transition: 0.3s ease;
 }
 
+.footer-brand:hover {
+    color: #a5b4fc;
+}
+
+/* Footer Description */
 .footer-grid p {
-    color: #9ca3af;
+    color: #cbd5e1;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.9;
+    margin-bottom: 10px;
 }
 
+/* Footer Headings */
 .footer-grid h4 {
-    font-size: 17px;
-    margin-bottom: 15px;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
 }
 
+/* Footer Lists */
 .footer-grid ul {
     list-style: none;
     padding: 0;
 }
 
 .footer-grid li {
-    margin-bottom: 12px;
-    color: #9ca3af;
-    font-size: 14px;
+    margin-bottom: 13px;
+    font-size: 15px;
 }
 
+/* Footer Links */
 .footer-grid a {
-    color: #9ca3af;
+    color: #cbd5e1;
     text-decoration: none;
-    transition: 0.3s ease;
+    display: inline-block;
+    transition: all 0.3s ease;
 }
 
 .footer-grid a:hover {
-    color: white;
+    color: #a5b4fc;
+    transform: translateX(5px);
 }
 
+/* Footer Bottom */
 .footer-bottom {
-    border-top: 1px solid #374151;
-    padding-top: 20px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 15px;
-    color: #9ca3af;
+    gap: 10px;
+    padding-top: 25px;
     font-size: 13px;
+    color: #aab6d3;
 }
 
-/* RESPONSIVE STYLING */
-@media (max-width: 768px) {
-    header {
-        padding: 15px 20px;
+
+/* =====================================================
+   8. RESPONSIVE STYLING - TABLETS
+===================================================== */
+
+@media (max-width: 900px) {
+
+    body > header:first-of-type {
+        padding: 15px 25px;
     }
 
     nav {
         flex-direction: column;
-        gap: 20px;
+        align-items: flex-start;
+        gap: 15px;
     }
 
     .nav-links {
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
-
-    .contact-section,
-    .enquiry-section {
-        padding: 35px 20px;
+        gap: 6px;
     }
 
     .contact-cards {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .contact-content h1 {
-        font-size: 30px;
-    }
-
-    .site-footer {
-        padding: 35px 20px 20px;
     }
 
     .footer-grid {
@@ -314,13 +495,28 @@ nav {
     }
 }
 
-@media (max-width: 480px) {
-    .nav-links {
-        flex-direction: column;
+
+/* =====================================================
+   9. RESPONSIVE STYLING - MOBILE PHONES
+===================================================== */
+
+@media (max-width: 560px) {
+
+    body > header:first-of-type {
+        padding: 15px 20px;
     }
 
-    .contact-cards,
-    .footer-grid {
+    .nav-links a {
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+
+    .contact-section,
+    .enquiry-section {
+        padding: 45px 20px;
+    }
+
+    .contact-cards {
         grid-template-columns: 1fr;
     }
 
@@ -330,7 +526,16 @@ nav {
     }
 
     .enquiry-form {
-        padding: 20px;
+        padding: 22px;
+    }
+
+    .site-footer {
+        padding: 45px 25px 25px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
     }
 
     .footer-bottom {
